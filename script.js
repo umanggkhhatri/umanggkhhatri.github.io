@@ -7,19 +7,21 @@
   /* ─────────────────────────────────────────
      LENIS — smooth scroll
   ───────────────────────────────────────── */
-  const lenis = new Lenis({
-    duration: 1.15,
-    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-  });
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({
+      duration: 1.15,
+      easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
 
-  (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
-
-  if (window.gsap && window.ScrollTrigger) {
-    gsap.registerPlugin(ScrollTrigger);
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add(t => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
   }
 
   /* ─────────────────────────────────────────
@@ -181,7 +183,7 @@
     entries.forEach(entry => {
       if (entry.isIntersecting) { entry.target.classList.add('vis'); io.unobserve(entry.target); }
     });
-  }, { threshold: 0.08, rootMargin: '0px 0px -48px 0px' });
+  }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
 
   document.querySelectorAll('.pl-item').forEach((el, i) => {
     el.style.transitionDelay = `${i * 0.07}s`;
