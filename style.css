@@ -565,7 +565,7 @@ strong { font-weight: 600; }
 /* ============================================================
    PROJECT LIST
    ============================================================ */
-.project-list { display: flex; flex-direction: column; }
+.project-list { display: flex; flex-direction: column; overflow: hidden; }
 
 .pl-item {
   border-top: 1px solid var(--border);
