@@ -106,15 +106,22 @@
   if (window.matchMedia('(hover: hover)').matches) {
     const dot   = document.getElementById('cur-dot');
     const frame = document.getElementById('cur-frame');
-    let mx = -100, my = -100, rx = -100, ry = -100;
+    let mx = -300, my = -300, rx = -300, ry = -300;
+    let started = false;
 
     document.addEventListener('mousemove', e => {
       mx = e.clientX; my = e.clientY;
       dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+      if (!started) {
+        rx = mx; ry = my;   // snap frame to cursor on first move
+        started = true;
+        frame.style.opacity = '1';
+        dot.style.opacity = '1';
+      }
     });
 
     (function frameLoop() {
-      rx = lerp(rx, mx, 0.08); ry = lerp(ry, my, 0.08);
+      rx = lerp(rx, mx, 0.10); ry = lerp(ry, my, 0.10);
       frame.style.left = rx + 'px'; frame.style.top = ry + 'px';
       requestAnimationFrame(frameLoop);
     })();
@@ -125,7 +132,7 @@
     });
 
     document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; frame.style.opacity = '0'; });
-    document.addEventListener('mouseenter', () => { dot.style.opacity = '1'; frame.style.opacity = '1'; });
+    document.addEventListener('mouseenter', () => { if (started) { dot.style.opacity = '1'; frame.style.opacity = '1'; } });
   }
 
   /* ─────────────────────────────────────────
