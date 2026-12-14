@@ -581,7 +581,7 @@ strong { font-weight: 600; }
 }
 .pl-item.anim-ready.vis { opacity: 1; transform: translateY(0); }
 
-.pl-link--static { cursor: default; pointer-events: none; }
+.pl-link--static { cursor: default; }
 .pl-item:last-child { border-bottom: 1px solid var(--border); }
 
 .pl-link {
