@@ -114,7 +114,7 @@
     });
 
     (function frameLoop() {
-      rx = lerp(rx, mx, 0.11); ry = lerp(ry, my, 0.11);
+      rx = lerp(rx, mx, 0.08); ry = lerp(ry, my, 0.08);
       frame.style.left = rx + 'px'; frame.style.top = ry + 'px';
       requestAnimationFrame(frameLoop);
     })();
