@@ -565,14 +565,27 @@ strong { font-weight: 600; }
 /* ============================================================
    PROJECT LIST
    ============================================================ */
-.project-list { display: flex; flex-direction: column; overflow: hidden; }
+.project-list { display: flex; flex-direction: column; }
 
 .pl-item {
   border-top: 1px solid var(--border);
+  position: relative;
   opacity: 1;
   transform: none;
-  animation: none;
 }
+
+/* Accent line slides down on hover */
+.pl-item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .35s var(--ease);
+}
+.pl-item:hover::before { transform: scaleY(1); }
 
 .pl-item.anim-ready {
   opacity: 0;
@@ -581,27 +594,38 @@ strong { font-weight: 600; }
 }
 .pl-item.anim-ready.vis { opacity: 1; transform: translateY(0); }
 
-.pl-link--static { cursor: default; }
 .pl-item:last-child { border-bottom: 1px solid var(--border); }
+.pl-link--static { cursor: default; }
 
 .pl-link {
   display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 26px 0;
+  gap: 24px;
+  padding: 28px 0;
   cursor: none;
-  transition: background .15s, transform .12s, box-shadow .12s;
+  transition: background .25s var(--ease), padding .25s var(--ease);
 }
 
-/* Pixel shift on hover */
 .pl-link:hover {
   background: var(--surface);
-  transform: translate(-2px, -2px);
-  box-shadow: 2px 2px 0 var(--border2);
+  padding-left: 20px;
+  padding-right: 16px;
 }
 
-.pl-left { flex: 1; }
+/* Row number */
+.pl-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  min-width: 24px;
+  flex-shrink: 0;
+  padding-top: 4px;
+  line-height: 1;
+  transition: color .25s var(--ease);
+}
+.pl-item:hover .pl-num { color: var(--accent); }
+
+.pl-left { flex: 1; min-width: 0; }
 
 .pl-info h3 {
   font-size: 17px;
@@ -613,7 +637,9 @@ strong { font-weight: 600; }
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
+  transition: color .2s;
 }
+.pl-link:hover .pl-info h3 { color: var(--accent); }
 
 /* Pixel badges */
 .px-badge {
@@ -651,25 +677,24 @@ strong { font-weight: 600; }
 }
 
 .pl-tags span {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--mono);
   font-size: 10px;
   color: var(--text3);
   background: var(--surface2);
   border: 1px solid var(--border);
   padding: 2px 8px;
-  /* subtle pixel shadow */
   box-shadow: 1px 1px 0 rgba(44, 36, 28, 0.08);
 }
 
 .pl-arr {
-  font-size: 18px;
+  font-size: 20px;
   color: var(--text3);
-  transition: color .15s, transform .3s var(--ease);
+  transition: color .2s, transform .35s var(--ease);
   flex-shrink: 0;
   padding-top: 2px;
 }
 
-.pl-link:hover .pl-arr { color: var(--accent); transform: translate(2px, -2px); }
+.pl-link:hover .pl-arr { color: var(--accent); transform: translate(3px, -3px); }
 
 /* ============================================================
    ABOUT
@@ -913,7 +938,7 @@ strong { font-weight: 600; }
    MAGNETIC
    ============================================================ */
 .mag { position: relative; display: inline-block; }
-.pl-link.mag { display: flex; }
+.pl-link.mag, .pl-link { display: flex; }
 
 /* ============================================================
    RESPONSIVE
