@@ -347,8 +347,8 @@ strong { font-weight: 600; }
 .hero-trophies li strong { color: var(--text); }
 
 .t-arr {
-  font-family: var(--px-font);
-  font-size: 7px;
+  font-family: var(--mono);
+  font-size: 9px;
   color: var(--accent);
   flex-shrink: 0;
   padding-top: 4px;
@@ -409,8 +409,8 @@ strong { font-weight: 600; }
 .panel-row:last-of-type { border-bottom: none; }
 
 .pr-label {
-  font-family: var(--px-font);
-  font-size: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
   color: var(--text3);
   width: 36px;
   flex-shrink: 0;
@@ -460,8 +460,8 @@ strong { font-weight: 600; }
 }
 
 .pr-rank {
-  font-family: var(--px-font);
-  font-size: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
   color: var(--text3);
   min-width: 44px;
   text-align: left;
@@ -481,15 +481,15 @@ strong { font-weight: 600; }
 }
 
 .pf-label {
-  font-family: var(--px-font);
-  font-size: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
   color: var(--text3);
   line-height: 1;
 }
 
 .pf-status {
-  font-family: var(--px-font);
-  font-size: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
   color: var(--px-green);
   display: flex;
   align-items: center;
