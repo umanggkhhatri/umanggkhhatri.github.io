@@ -150,15 +150,24 @@
      NAV — stuck state
   ───────────────────────────────────────── */
   const nav = document.getElementById('nav');
-  lenis.on('scroll', ({ scroll }) => nav.classList.toggle('stuck', scroll > 60));
+  if (lenis) {
+    lenis.on('scroll', ({ scroll }) => nav.classList.toggle('stuck', scroll > 60));
+  } else {
+    window.addEventListener('scroll', () => nav.classList.toggle('stuck', window.scrollY > 60));
+  }
 
   /* ─────────────────────────────────────────
      SCROLL CUE
   ───────────────────────────────────────── */
   const cue = document.getElementById('scroll-cue');
-  if (cue) {
+  if (cue && lenis) {
     lenis.on('scroll', ({ scroll }) => {
       cue.style.opacity  = scroll > 80 ? '0' : '1';
+      cue.style.transition = 'opacity .4s';
+    });
+  } else if (cue) {
+    window.addEventListener('scroll', () => {
+      cue.style.opacity = window.scrollY > 80 ? '0' : '1';
       cue.style.transition = 'opacity .4s';
     });
   }
@@ -211,7 +220,11 @@
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
       const tgt = document.querySelector(a.getAttribute('href'));
-      if (tgt) { e.preventDefault(); lenis.scrollTo(tgt, { offset: -72, duration: 1.4 }); }
+      if (tgt) {
+        e.preventDefault();
+        if (lenis) { lenis.scrollTo(tgt, { offset: -72, duration: 1.4 }); }
+        else { tgt.scrollIntoView({ behavior: 'smooth' }); }
+      }
     });
   });
 

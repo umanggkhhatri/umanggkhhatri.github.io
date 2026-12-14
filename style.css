@@ -20,6 +20,7 @@
   /* Pixel art palette */
   --px-green:   #22c55e;   /* LIVE / status only */
   --px-font:    'Press Start 2P', monospace;
+  --mono:       'JetBrains Mono', monospace;
 
   /* Orb — violet on cream */
   --orb-size:   640px;
@@ -148,7 +149,7 @@ strong { font-weight: 600; }
 }
 
 .nav-wrap {
-  max-width: 860px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 0 32px;
   display: flex;
@@ -217,7 +218,7 @@ strong { font-weight: 600; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 100px 0 80px;
+  padding: 100px 0 100px;
   position: relative;
   overflow: hidden;
 }
@@ -233,14 +234,14 @@ strong { font-weight: 600; }
 .hero-left {
   display: flex;
   flex-direction: column;
-  padding-top: 40px;
+  padding-top: 20px;
 }
 
 .hero-right {
   display: flex;
   flex-direction: column;
   gap: 20px;
-  padding-top: 8px;
+  padding-top: 20px;
 }
 
 /* Clip-line title reveal */
@@ -329,7 +330,7 @@ strong { font-weight: 600; }
 .hero-trophies {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   padding: 20px 22px;
   background: var(--surface);
   border: 1px solid var(--border2);
@@ -542,7 +543,7 @@ strong { font-weight: 600; }
 /* ============================================================
    SECTIONS
    ============================================================ */
-.section { padding: 96px 0; position: relative; z-index: 2; }
+.section { padding: 96px 0; position: relative; z-index: 2; scroll-margin-top: 72px; }
 
 .sec-h {
   font-size: 11px;
@@ -580,6 +581,7 @@ strong { font-weight: 600; }
 }
 .pl-item.anim-ready.vis { opacity: 1; transform: translateY(0); }
 
+.pl-link--static { cursor: default; pointer-events: none; }
 .pl-item:last-child { border-bottom: 1px solid var(--border); }
 
 .pl-link {
@@ -589,7 +591,7 @@ strong { font-weight: 600; }
   gap: 20px;
   padding: 26px 0;
   cursor: none;
-  transition: background .15s, padding .15s, transform .12s, box-shadow .12s;
+  transition: background .15s, transform .12s, box-shadow .12s;
 }
 
 /* Pixel shift on hover */
@@ -710,7 +712,7 @@ strong { font-weight: 600; }
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 11px 14px;
+  padding: 12px 14px;
   border-bottom: 1px solid var(--border);
   background: var(--surface);
   transition: background .15s, transform .1s, box-shadow .1s;
@@ -811,6 +813,7 @@ strong { font-weight: 600; }
   padding: 112px 0 96px;
   position: relative;
   z-index: 2;
+  scroll-margin-top: 72px;
 }
 
 .contact-title {
@@ -820,6 +823,7 @@ strong { font-weight: 600; }
   line-height: 1.0;
   color: var(--text);
   margin-bottom: 20px;
+  text-wrap: balance;
 }
 
 .contact-title em {
