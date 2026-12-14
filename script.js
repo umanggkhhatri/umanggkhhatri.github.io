@@ -103,37 +103,29 @@
   /* ─────────────────────────────────────────
      SQUARE PIXEL CURSOR
   ───────────────────────────────────────── */
-  if (window.matchMedia('(hover: hover)').matches) {
-    const dot   = document.getElementById('cur-dot');
-    const frame = document.getElementById('cur-frame');
-    let mx = -300, my = -300, rx = -300, ry = -300;
-    let started = false;
+  const dot   = document.getElementById('cur-dot');
+  const frame = document.getElementById('cur-frame');
+  let mx = -200, my = -200, rx = -200, ry = -200;
 
-    document.addEventListener('mousemove', e => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-      if (!started) {
-        rx = mx; ry = my;   // snap frame to cursor on first move
-        started = true;
-        frame.style.opacity = '1';
-        dot.style.opacity = '1';
-      }
-    });
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX;
+    my = e.clientY;
+    dot.style.left = mx + 'px';
+    dot.style.top  = my + 'px';
+  });
 
-    (function frameLoop() {
-      rx = lerp(rx, mx, 0.10); ry = lerp(ry, my, 0.10);
-      frame.style.left = rx + 'px'; frame.style.top = ry + 'px';
-      requestAnimationFrame(frameLoop);
-    })();
+  (function cursorLoop() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    frame.style.left = rx + 'px';
+    frame.style.top  = ry + 'px';
+    requestAnimationFrame(cursorLoop);
+  })();
 
-    document.querySelectorAll('a, button, .mag, .pl-item, .sg-v span, .af-row').forEach(el => {
-      el.addEventListener('mouseenter', () => { dot.classList.add('on'); frame.classList.add('on'); });
-      el.addEventListener('mouseleave', () => { dot.classList.remove('on'); frame.classList.remove('on'); });
-    });
-
-    document.addEventListener('mouseleave', () => { dot.style.opacity = '0'; frame.style.opacity = '0'; });
-    document.addEventListener('mouseenter', () => { if (started) { dot.style.opacity = '1'; frame.style.opacity = '1'; } });
-  }
+  document.querySelectorAll('a, button, .mag, .pl-item, .sg-v span, .af-row').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.classList.add('on'); frame.classList.add('on'); });
+    el.addEventListener('mouseleave', () => { dot.classList.remove('on'); frame.classList.remove('on'); });
+  });
 
   /* ─────────────────────────────────────────
      MAGNETIC (subtle)
@@ -193,6 +185,7 @@
   }, { threshold: 0.05, rootMargin: '0px 0px 0px 0px' });
 
   document.querySelectorAll('.pl-item').forEach((el, i) => {
+    el.classList.add('anim-ready');
     el.style.transitionDelay = `${i * 0.07}s`;
     io.observe(el);
   });
@@ -206,6 +199,7 @@
 
   setTimeout(function() {
     document.querySelectorAll('.pl-item').forEach(function(el) {
+      el.classList.add('anim-ready');
       el.classList.add('vis');
     });
   }, 1200);
