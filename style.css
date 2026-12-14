@@ -913,6 +913,7 @@ strong { font-weight: 600; }
    MAGNETIC
    ============================================================ */
 .mag { position: relative; display: inline-block; }
+.pl-link.mag { display: flex; }
 
 /* ============================================================
    RESPONSIVE
