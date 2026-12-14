@@ -412,10 +412,11 @@ strong { font-weight: 600; }
 .pr-label {
   font-family: var(--mono);
   font-size: 10px;
-  color: var(--text3);
+  color: var(--text2);
   width: 36px;
   flex-shrink: 0;
   line-height: 1;
+  font-weight: 500;
 }
 
 /* Pixel segmented progress bar */
@@ -463,10 +464,11 @@ strong { font-weight: 600; }
 .pr-rank {
   font-family: var(--mono);
   font-size: 10px;
-  color: var(--text3);
+  color: var(--text2);
   min-width: 44px;
   text-align: left;
   line-height: 1;
+  font-weight: 500;
 }
 
 .pr-rank.expert { color: #2563eb; }
@@ -749,11 +751,11 @@ strong { font-weight: 600; }
 }
 
 .af-k {
-  font-family: var(--px-font);
-  font-size: 7px;
+  font-family: var(--mono);
+  font-size: 10px;
   color: var(--text3);
   line-height: 1;
-  letter-spacing: .04em;
+  letter-spacing: .01em;
 }
 
 .af-v {
