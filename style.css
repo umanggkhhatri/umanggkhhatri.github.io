@@ -597,9 +597,6 @@ strong { font-weight: 600; }
 /* Pixel shift on hover */
 .pl-link:hover {
   background: var(--surface);
-  padding-left: 14px;
-  padding-right: 14px;
-  margin: 0 -14px;
   transform: translate(-2px, -2px);
   box-shadow: 2px 2px 0 var(--border2);
 }
